@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "quant-maps",
+  "wave": "W4",
+  "role": "QuantMaps — Standalone Sovereign Map Rendering SDK, MapLibre GL Style/Tile Policy Server, Valhalla Routing Contract, ODbL/Proprietary Data Separation, and QuantChat Snap Map Privacy Engine (ADR-008, ADR-023, ADR-031, QMB-01)",
+  "standalone": true,
+  "defaultBranch": "main",
+  "license": "BSD-3-Clause",
+  "pattern": "PINNED-LIB",
+  "adr": [
+    "ADR-008",
+    "ADR-009",
+    "ADR-011",
+    "ADR-023",
+    "ADR-030",
+    "ADR-031"
+  ],
+  "domains": [
+    "maps.quantrinity.in"
+  ],
+  "ports": {
+    "web": 3015,
+    "mapsCore": 4340,
+    "valhalla": 8002
+  },
+  "databases": [
+    "quant_maps_osm",
+    "quant_maps_tenant"
+  ],
+  "natsPrefix": "quant.maps",
+  "mcpEndpoint": "/mcp",
+  "boundaries": {
+    "identity": "quant-mail/QuantID OIDC PKCE",
+    "consumerUiInsideQuantPlatform": false,
+    "osmAndTenantPhysicallySeparated": true,
+    "mandatoryOsmAttribution": "© OpenStreetMap contributors",
+    "osmAttributionUrl": "https://www.openstreetmap.org/copyright",
+    "snapMapGhostModeDefault": true
+  },
+  "upstreams": [
+    {
+      "repo": "maplibre/maplibre-gl-js",
+      "license": "BSD-3-Clause",
+      "pattern": "pinned-lib",
+      "version": "5.1.0",
+      "pin": "v5.1.0"
+    },
+    {
+      "repo": "valhalla/valhalla",
+      "license": "MIT",
+      "pattern": "pinned-lib",
+      "version": "3.5.1",
+      "pin": "3.5.1"
+    },
+    {
+      "repo": "protomaps/PMTiles",
+      "license": "BSD-3-Clause",
+      "pattern": "pinned-lib",
+      "version": "3.2.1",
+      "pin": "v3.2.1"
+    },
+    {
+      "repo": "protomaps/basemaps",
+      "license": "BSD-3-Clause",
+      "pattern": "pinned-lib",
+      "version": "4.3.0",
+      "pin": "v4.3.0"
+    }
+  ]
+}

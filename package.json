@@ -1,0 +1,16 @@
+{
+  "name": "quant-maps",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QuantMaps — Sovereign MapLibre style/tile policy server, Valhalla routing contract, ODbL/tenant data separation, and QuantChat location privacy engine (ADR-008, ADR-023, ADR-031, QMB-01)",
+  "type": "module",
+  "license": "BSD-3-Clause",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node services/maps-core/src/index.mjs",
+    "test": "node --test services/maps-core/tests/maps-core.test.mjs",
+    "test:maps-core": "node --test services/maps-core/tests/maps-core.test.mjs"
+  }
+}

@@ -1,0 +1,55 @@
+QuantMaps third-party notices
+=============================
+
+This file has two parts. Part A covers SOFTWARE (code) licenses. Part B covers
+MAP DATA, which is licensed separately and carries its own attribution duty.
+A permissive code license does NOT relicense the map data, and vice versa.
+
+-------------------------------------------------------------------------------
+PART A. SOFTWARE LICENSES (code)
+-------------------------------------------------------------------------------
+
+QuantMaps itself: BSD-3-Clause (see LICENSE).
+
+maps-core has zero runtime npm dependencies. The upstreams below are pinned in
+REPO_MANIFEST.json and are consumed as separately deployed libraries/services.
+
+  maplibre/maplibre-gl-js   v5.1.0   BSD-3-Clause
+    https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt
+
+  valhalla/valhalla         3.5.1    MIT
+    https://github.com/valhalla/valhalla/blob/master/COPYING
+    (run as a separate service on port 8002; maps-core talks to it over HTTP)
+
+  protomaps/PMTiles         v3.2.1   BSD-3-Clause
+    https://github.com/protomaps/PMTiles/blob/main/LICENSE
+
+  protomaps/basemaps        v4.3.0   BSD-3-Clause (code/styles)
+    https://github.com/protomaps/basemaps/blob/main/LICENSE.md
+
+No AGPL, GPL, SSPL, BSL or Elastic-licensed code is included or linked.
+
+-------------------------------------------------------------------------------
+PART B. MAP DATA (not code)
+-------------------------------------------------------------------------------
+
+OpenStreetMap data
+  License:     Open Database License (ODbL) 1.0
+               https://opendatacommons.org/licenses/odbl/1-0/
+  Attribution: © OpenStreetMap contributors
+               https://www.openstreetmap.org/copyright
+
+Protomaps basemap tiles, and the Valhalla routing graph, are built from
+OpenStreetMap data and are therefore ODbL-derived. Obligations:
+
+  1. Every rendered map, exported image, and route result must show
+     "© OpenStreetMap contributors" linked to the copyright URL above.
+     maps-core injects this credit into every served style and route response,
+     marks it locked, and refuses to serve a style whose source has no valid
+     attribution manifest.
+  2. OSM-derived data lives only in the quant_maps_osm database. Tenant data
+     (saved places, saved routes) lives only in quant_maps_tenant. The two are
+     never joined into one database, so tenant data is not part of a Derivative
+     Database of OSM.
+  3. Tiles are self-hosted. Public tile.openstreetmap.org servers are not used
+     (OSMF Tile Usage Policy).
