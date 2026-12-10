@@ -20,7 +20,7 @@
   ],
   "ports": {
     "web": 3015,
-    "mapsCore": 4340,
+    "mapsCore": 4341,
     "valhalla": 8002
   },
   "databases": [

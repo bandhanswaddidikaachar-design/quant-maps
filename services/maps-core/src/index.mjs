@@ -1,7 +1,7 @@
 // maps-core entrypoint.
 //
 // Env:
-//   MAPS_CORE_PORT      listen port (default 4340, REPO_MANIFEST.json ports.mapsCore)
+//   MAPS_CORE_PORT      listen port (default 4341, REPO_MANIFEST.json ports.mapsCore)
 //   MAPS_DATA_DIR       directory for the two SQLite WAL files (default ./data)
 //   MAPS_ENV            production | development (default production)
 //   MAPS_PMTILES_URL    self-hosted Protomaps basemap (pmtiles://https://...); seeds the default style
@@ -55,7 +55,7 @@ export function main(env = process.env) {
 
   const router = env.VALHALLA_URL ? new ValhallaClient({ baseUrl: env.VALHALLA_URL }) : null;
   const server = createServer({ mapData, tenant, router, privacy, env: env.MAPS_ENV ?? 'production' });
-  const port = Number(env.MAPS_CORE_PORT ?? 4340);
+  const port = Number(env.MAPS_CORE_PORT ?? 4341);
   server.listen(port, () => console.log(`maps-core listening on :${port}`));
 
   const shutdown = () => {

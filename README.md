@@ -24,7 +24,7 @@ MAPS_PMTILES_URL=pmtiles://https://tiles.example/basemap.pmtiles VALHALLA_URL=ht
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `MAPS_CORE_PORT` | `4340` | Listen port |
+| `MAPS_CORE_PORT` | `4341` | Listen port |
 | `MAPS_DATA_DIR` | `./data` | Holds `quant_maps_osm.db` and `quant_maps_tenant.db` |
 | `MAPS_PMTILES_URL` | unset | Self-hosted Protomaps basemap. The `quant-light` style is seeded only when set. |
 | `VALHALLA_URL` | unset | Valhalla base URL. `/v1/route` returns 503 when unset. |
